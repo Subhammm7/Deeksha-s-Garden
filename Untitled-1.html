@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deekshaa's Garden 🌸</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#f6fff6;
+      --lime:#a8e6cf;
+      --teal:#7fcdcd;
+      --ink:#254033;
+      --card: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.28);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Noto Sans',sans-serif;background:
+      radial-gradient(600px 300px at 10% -10%, rgba(168,230,207,.12), transparent),
+      linear-gradient(135deg,#f3fff6 0%, #eefdfa 40%);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1100px;margin:18px auto;padding:18px}
+    header{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:var(--card);box-shadow:0 10px 32px rgba(0,0,0,.06)}
+    .enso{width:84px;height:84px;border:6px solid var(--teal);border-right-color:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--teal)}
+    h1{font-family:'Noto Serif JP',serif;margin:0;font-size:1.6rem}
+    .subtitle{color:#3f6a55;font-size:0.95rem;opacity:.95}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:0 8px 26px rgba(0,0,0,.06)}
+    @media (max-width:920px){.grid{grid-template-columns:repeat(6,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:repeat(1,1fr)}}
+
+    /* layout spans */
+    .col-6{grid-column:span 6}
+    .col-4{grid-column:span 4}
+    .col-3{grid-column:span 3}
+    .col-12{grid-column:span 12}
+
+    /* birthday card */
+    .wish-title{font-family:'Noto Serif JP',serif;font-size:1.25rem;margin-bottom:6px}
+    .count{font-weight:700;font-size:1.9rem;color:var(--teal);margin-top:6px}
+    .wish-msg{line-height:1.45;color:#234a38}
+
+    /* small controls */
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .btn{background:var(--teal);border:0;padding:8px 12px;border-radius:999px;color:#053634;font-weight:700;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,.06);padding:8px 10px;border-radius:999px;cursor:pointer}
+
+    /* games grid */
+    .games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:720px){.games-grid{grid-template-columns:repeat(1,1fr)}}
+
+    /* game box */
+    .game-box{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.85));padding:10px;border-radius:12px}
+    .game-title{font-weight:700;margin-bottom:8px}
+
+    /* memory */
+    .memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .card-tile{aspect-ratio:1/1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;background:var(--teal);color:white;user-select:none}
+    .tile.flipped{background:var(--lime);color:#143827;transform:rotateY(0)}
+
+    /* tic tac toe */
+    .ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:220px;margin:6px auto}
+    .ttt-cell{height:64px;border-radius:8px;background:#fff;border:2px solid rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}
+
+    /* pattern */
+    .pattern-row{display:flex;gap:8px;justify-content:center}
+    .pattern-btn{width:64px;height:64px;border-radius:12px;border:0;cursor:pointer}
+
+    /* slide */
+    .slide-grid{display:grid;grid-template-columns:repeat(3,80px);gap:8px;justify-content:center}
+    .tile-s{width:80px;height:80px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--lime);font-weight:700;cursor:pointer}
+
+    /* reels */
+    .reels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .reel-card{border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.04);cursor:pointer}
+    .reel-thumb{width:100%;height:100px;object-fit:cover;background:#eee}
+
+    /* news hub */
+    .tabs{display:flex;gap:8px;align-items:center}
+    .tab{padding:8px 12px;border-radius:999px;cursor:pointer;border:1px solid transparent}
+    .tab.active{background:var(--lime);border-color:var(--teal)}
+
+    /* to-do & calendar */
+    .todo-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .todo-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:10px;background:rgba(0,0,0,.03)}
+    .small{font-size:13px;color:#3b6a50}
+
+    /* footer */
+    footer{margin-top:18px;text-align:center;color:#6b6b6b;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="enso" aria-hidden>◌</div>
+      <div>
+        <h1>Deekshaa's Garden 🌸</h1>
+        <div class="subtitle">Minimalist Japanese • Lime breeze • Personal hub</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button id="helpBtn" class="btn">Need Help?</button>
+      </div>
+    </header>
+
+    <main class="grid" aria-live="polite">
+      <!-- Birthday & Countdown -->
+      <section class="card col-6" id="wishCard">
+        <div class="wish-title">🎂 Happy Birthday, Deekshaa</div>
+        <div class="wish-msg">Like a quiet tea garden at dawn — calm, bright, and full of small wonders.</div>
+        <div class="count" id="countdown">Calculating...</div>
+        <div class="small" id="countnote"></div>
+        <div class="controls">
+          <button class="btn" id="notifyToggle">Enable Birthday Notifications</button>
+          <button class="btn-ghost" id="playWish">Play Wish</button>
+        </div>
+      </section>
+
+      <!-- News hub -->
+      <section class="card col-6" id="newsCard">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="small" style="font-weight:700">📰 News Hub</div>
+            <div class="tabs" role="tablist">
+              <div class="tab active" id="tabIndia">India</div>
+              <div class="tab" id="tabWorld">World</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" id="newsList"></div>
+        <div class="small" style="margin-top:10px">Sources open in a new tab.</div>
+      </section>
+
+      <!-- Games -->
+      <section class="card col-8">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">🎮 Games & Brain Teasers</div>
+          <div class="small">Scores saved locally</div>
+        </div>
+
+        <div class="games-grid" style="margin-top:12px">
+          <!-- Memory -->
+          <div class="game-box">
+            <div class="game-title">🌺 Memory Garden</div>
+            <div id="memoryBoard" class="memory-board" aria-label="memory board"></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+              <button class="btn" id="memReset">New Garden</button>
+              <div class="small">Score: <span id="memScore">0</span></div>
+            </div>
+          </div>
+
+          <!-- Tic Tac Toe -->
+          <div class="game-box">
+            <div class="game-title">♟️ Tic Tac Toe</div>
+            <div id="ttt" class="ttt"></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+              <button class="btn" id="tttReset">Reset</button>
+              <div class="small">You: X • CPU: O</div>
+            </div>
+          </div>
+
+          <!-- Pattern (Simon) -->
+          <div class="game-box">
+            <div class="game-title">🎨 Pattern Harmony (Simon)</div>
+            <div class="pattern-row" id="patternRow"></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+              <button class="btn" id="patternStart">Start</button>
+              <div class="small">Level: <span id="patternLevel">0</span></div>
+            </div>
+          </div>
+
+          <!-- Sliding puzzle -->
+          <div class="game-box">
+            <div class="game-title">🧩 Sliding Garden (3×3)</div>
+            <div id="slideGrid" class="slide-grid"></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+              <button class="btn" id="shuffleSlide">Shuffle</button>
+              <div class="small">Moves: <span id="slideMoves">0</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reels (YouTube) -->
+      <section class="card col-4">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">📹 Reels (YouTube)</div>
+          <div class="small">Add unlimited</div>
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px;flex-direction:column">
+          <input id="videoUrl" type="text" placeholder="Paste YouTube URL" />
+          <input id="videoTitle" type="text" placeholder="Title (optional)" />
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="addReel">Add</button>
+            <button class="btn-ghost" id="clearReels">Clear All</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px" id="reelsGrid" class="reels-grid"></div>
+      </section>
+
+      <!-- To-Do & Calendar -->
+      <section class="card col-4">
+        <div style="font-weight:700">📝 To-Do</div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <input id="todoText" type="text" placeholder="New task" />
+          <input id="todoDate" type="date" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="addTodo">Add</button>
+          <button class="btn-ghost" id="clearTodo">Clear Done</button>
+        </div>
+        <ul id="todoList" class="todo-list" style="margin-top:10px"></ul>
+      </section>
+
+      <section class="card col-8">
+        <div style="font-weight:700">📆 Calendar Notes</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="noteDate" type="date" />
+          <input id="noteText" type="text" placeholder="Note for selected date" style="flex:1"/>
+          <button class="btn" id="saveNote">Save</button>
+        </div>
+        <div style="margin-top:8px" class="small">Saved to device only</div>
+      </section>
+    </main>
+
+    <footer>
+      Made with ❤ for Deekshaa — Subham
+    </footer>
+  </div>
+
+  <!-- Video Modal -->
+  <div id="videoModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:9999">
+    <div id="videoWrap" style="width:95%;max-width:900px;background:#000;border-radius:10px;overflow:hidden;position:relative">
+      <button id="closeVid" style="position:absolute;right:10px;top:10px;z-index:2;background:#fff;border:0;border-radius:8px;padding:6px;cursor:pointer">Close</button>
+      <iframe id="player" style="width:100%;height:56vw;max-height:560px;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <audio id="wishAudio" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_2b08e7e4f4.mp3?filename=japanese-meditation-110135.mp3"></audio>
+
+  <script>
+  /*************************************************************************
+   * Utilities & localStorage keys
+   *************************************************************************/
+  const LS = {
+    reels: 'dg_reels_v1',
+    todos: 'dg_todos_v1',
+    notes: 'dg_notes_v1',
+    memScore: 'dg_memscore_v1'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function save(key, value){ localStorage.setItem(key, JSON.stringify(value)) }
+  function load(key, fallback){ try{ const v = JSON.parse(localStorage.getItem(key)); return v === null ? fallback : (v ?? fallback); }catch(e){ return fallback } }
+
+  /*************************************************************************
+   * 1) Birthday countdown & notifications
+   *************************************************************************/
+  const B_DAY_MONTH = 8; // August (1-based)
+  const B_DAY_DATE = 30;
+
+  function nextBirthdayDate(now = new Date()){
+    const year = now.getFullYear();
+    let candidate = new Date(year, B_DAY_MONTH -1, B_DAY_DATE, 0,0,0);
+    if (candidate <= now) candidate = new Date(year+1, B_DAY_MONTH -1, B_DAY_DATE, 0,0,0);
+    return candidate;
+  }
+
+  function updateCountdown(){
+    const now = new Date();
+    const target = nextBirthdayDate(now);
+    const diff = target - now;
+    if (diff <= 0){
+      $('countdown').textContent = "🎉 It's Birthday! Happy Birthday Deekshaa! 🎉";
+      notify('🎉 Happy Birthday Deekshaa!', 'Wishing you a wonderful day 🌸');
+      return;
+    }
+    const days = Math.floor(diff/86400000);
+    const hours = Math.floor((diff%86400000)/3600000);
+    const mins = Math.floor((diff%3600000)/60000);
+    const secs = Math.floor((diff%60000)/1000);
+    $('countdown').textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+    $('countnote').textContent = `Next birthday: ${nextBirthdayDate().toDateString()}`;
+    // if within 10 days show a (single) notification on load
+    if (days <= 10 && !localStorage.getItem('dg_notified_10d')){
+      notify(`Only ${days} days left!`, `Deekshaa's birthday is coming on ${nextBirthdayDate().toDateString()} 🌸`);
+      localStorage.setItem('dg_notified_10d', '1');
+    }
+  }
+
+  let countdownInterval = setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Notification helper
+  function notify(title, text){
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'granted'){
+      try { new Notification(title, { body: text, icon: '' }); } catch(e){ console.log('notif fail', e) }
+    } else if (Notification.permission !== 'denied') {
+      Notification.requestPermission().then(p => { if (p === 'granted') new Notification(title, { body:text }); });
+    }
+  }
+
+  // UI buttons
+  $('notifyToggle').addEventListener('click', ()=> {
+    if (Notification.permission === 'granted') {
+      alert('Notifications already enabled!');
+    } else {
+      Notification.requestPermission().then(p => {
+        if (p === 'granted') alert('Notifications enabled! You will get a reminder when birthday is close.');
+        else alert('Notifications blocked or denied. You can enable them in browser settings.');
+      });
+    }
+  });
+
+  $('playWish').addEventListener('click', ()=> {
+    try { $('wishAudio').currentTime = 0; $('wishAudio').play(); } catch(e){ console.warn(e) }
+  });
+
+  /*************************************************************************
+   * 2) News Hub (static links)
+   *************************************************************************/
+  const India = [
+    {name:'NDTV', url:'https://www.ndtv.com/'},
+    {name:'Times of India', url:'https://timesofindia.indiatimes.com/'},
+    {name:'The Hindu', url:'https://www.thehindu.com/'},
+    {name:'Indian Express', url:'https://indianexpress.com/'},
+    {name:'Hindustan Times', url:'https://www.hindustantimes.com/'},
+    {name:'News18', url:'https://www.news18.com/'}
+  ];
+  const World = [
+    {name:'BBC', url:'https://www.bbc.com/'},
+    {name:'CNN', url:'https://www.cnn.com/'},
+    {name:'Reuters', url:'https://www.reuters.com/'},
+    {name:'Al Jazeera', url:'https://www.aljazeera.com/'},
+    {name:'The Guardian', url:'https://www.theguardian.com/international'},
+    {name:'AP News', url:'https://apnews.com/'}
+  ];
+
+  function renderNews(list){
+    const cont = $('newsList'); cont.innerHTML = '';
+    list.forEach(s=>{
+      const a = document.createElement('a');
+      a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = s.name; a.style.display = 'block'; a.style.padding = '8px 6px';
+      a.style.borderRadius = '8px'; a.style.textDecoration = 'none'; a.style.color = '#093';
+      a.onmouseover = ()=> a.style.background = 'rgba(0,0,0,0.03)';
+      a.onmouseleave = ()=> a.style.background = 'transparent';
+      cont.appendChild(a);
+    });
+  }
+
+  $('tabIndia').addEventListener('click', ()=>{
+    $('tabIndia').classList.add('active'); $('tabWorld').classList.remove('active'); renderNews(India);
+  });
+  $('tabWorld').addEventListener('click', ()=>{
+    $('tabWorld').classList.add('active'); $('tabIndia').classList.remove('active'); renderNews(World);
+  });
+  renderNews(India);
+
+  /*************************************************************************
+   * 3) Games
+   *************************************************************************/
+
+  /* ---------- Memory ---------- */
+  const memSymbols = ['🌸','🌺','🌻','🌷','🌹','🏵️','🌼','🌱'];
+  let memBoard = [];
+  let memFlipped = [];
+  let memMatched = 0;
+  let memScore = load(LS.memScore, 0);
+  function initMemory(){
+    const board = $('memoryBoard'); board.innerHTML='';
+    const arr = [...memSymbols, ...memSymbols].sort(()=>Math.random()-0.5);
+    memBoard = arr;
+    memFlipped = []; memMatched = 0;
+    arr.forEach((sym,i)=>{
+      const d = document.createElement('div'); d.className='card-tile'; d.dataset.i = i; d.textContent = '';
+      d.addEventListener('click', ()=> memFlip(i));
+      board.appendChild(d);
+    });
+    $('memScore').textContent = memScore;
+  }
+  function memFlip(i){
+    const tiles = document.querySelectorAll('#memoryBoard .card-tile');
+    const el = tiles[i];
+    if (el.classList.contains('flipped') || el.classList.contains('matched')) return;
+    el.classList.add('flipped'); el.textContent = memBoard[i];
+    memFlipped.push(i);
+    if (memFlipped.length === 2){
+      setTimeout(()=> {
+        const [a,b] = memFlipped;
+        if (memBoard[a] === memBoard[b]){
+          tiles[a].classList.add('matched'); tiles[b].classList.add('matched'); memMatched++; memScore += 10; save(LS.memScore, memScore);
+        } else {
+          tiles[a].classList.remove('flipped'); tiles[a].textContent=''; tiles[b].classList.remove('flipped'); tiles[b].textContent='';
+        }
+        memFlipped = [];
+        $('memScore').textContent = memScore;
+      }, 700);
+    }
+  }
+  $('memReset').addEventListener('click', initMemory);
+
+  /* ---------- Tic Tac Toe (simple single-player vs CPU) ---------- */
+  let tttBoard = Array(9).fill('');
+  function renderTTT(){
+    const el = $('ttt'); el.innerHTML='';
+    tttBoard.forEach((v,i)=>{
+      const c = document.createElement('div'); c.className='ttt-cell'; c.dataset.i=i; c.textContent=v;
+      c.addEventListener('click', ()=> tttMove(i));
+      el.appendChild(c);
+    });
+  }
+  function tttMove(i){
+    if (tttBoard[i]) return;
+    tttBoard[i] = 'X';
+    if (checkTTT('X')){ setTimeout(()=> alert('You win! 🎉'), 80); renderTTT(); return; }
+    if (tttBoard.every(Boolean)){ setTimeout(()=> alert('Draw!'), 80); renderTTT(); return; }
+    // simple CPU move: random empty
+    const empties = tttBoard.map((v,idx)=>v?null:idx).filter(n=>n!==null);
+    const pick = empties[Math.floor(Math.random()*empties.length)];
+    tttBoard[pick] = 'O';
+    if (checkTTT('O')){ setTimeout(()=> alert('CPU wins!'), 80); }
+    renderTTT();
+  }
+  function checkTTT(p){
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    return wins.some(w => w.every(i => tttBoard[i] === p));
+  }
+  $('tttReset').addEventListener('click', ()=> { tttBoard = Array(9).fill(''); renderTTT(); });
+
+  /* ---------- Pattern (Simon) ---------- */
+  const patternBtns = [
+    {color:'#ff7f7f'},
+    {color:'#7fffb0'},
+    {color:'#7fd9ff'},
+    {color:'#ffed7f'}
+  ];
+  let patternSeq = [], playerSeq = [], patternLevel = 0, showingPattern=false;
+  function createPatternUI(){
+    const row = $('patternRow'); row.innerHTML='';
+    patternBtns.forEach((b,idx)=>{
+      const btn = document.createElement('button'); btn.className='pattern-btn'; btn.style.background=b.color;
+      btn.addEventListener('click', ()=> playerPattern(idx));
+      row.appendChild(btn);
+    });
+  }
+  function playerPattern(i){
+    if (showingPattern) return;
+    playerSeq.push(i);
+    // check immediately
+    for (let k=0;k<playerSeq.length;k++){
+      if (playerSeq[k] !== patternSeq[k]){ alert('Wrong pattern — try again'); resetPattern(); return; }
+    }
+    if (playerSeq.length === patternSeq.length){ // level up
+      patternLevel++; $('patternLevel').textContent = patternLevel; setTimeout(nextPatternStep, 700);
+    }
+  }
+  function nextPatternStep(){
+    playerSeq = [];
+    patternSeq.push(Math.floor(Math.random()*patternBtns.length));
+    showPattern();
+  }
+  function showPattern(){
+    showingPattern = true;
+    const btns = document.querySelectorAll('.pattern-btn');
+    let i = 0;
+    const interval = setInterval(()=> {
+      btns.forEach(b => b.style.transform = '');
+      if (i > 0) btns[patternSeq[i-1]].style.transform = '';
+      if (i < patternSeq.length){
+        btns[patternSeq[i]].style.transform = 'scale(1.12)';
+        i++;
+      } else {
+        clearInterval(interval);
+        setTimeout(()=> { btns.forEach(b=> b.style.transform=''); showingPattern=false; }, 300);
+      }
+    }, 600);
+  }
+  function resetPattern(){ patternSeq = []; playerSeq = []; patternLevel = 0; $('patternLevel').textContent = 0; }
+
+  $('patternStart').addEventListener('click', ()=> {
+    resetPattern(); nextPatternStep();
+  });
+
+  /* ---------- Sliding 3x3 ---------- */
+  let slideTiles = [];
+  let slideMoves = 0;
+  function drawSlide(){
+    const grid = $('slideGrid'); grid.innerHTML='';
+    slideTiles.forEach((n,i)=>{
+      const d = document.createElement('div'); d.className='tile-s'; d.textContent = n===0? '' : n;
+      if (n===0) d.style.background='transparent'; d.addEventListener('click', ()=> moveTile(i));
+      grid.appendChild(d);
+    });
+    $('slideMoves').textContent = slideMoves;
+  }
+  function shuffleSlide(){
+    do {
+      const arr = [1,2,3,4,5,6,7,8,0].sort(()=>Math.random()-0.5);
+      slideTiles = arr;
+    } while(!isSolvable(slideTiles));
+    slideMoves = 0; drawSlide();
+  }
+  function isSolvable(arr){
+    let inv = 0; for (let i=0;i<9;i++) for (let j=i+1;j<9;j++) if (arr[i] && arr[j] && arr[i] > arr[j]) inv++;
+    return inv % 2 === 0;
+  }
+  function moveTile(i){
+    const empty = slideTiles.indexOf(0);
+    const r1 = Math.floor(i/3), c1 = i%3, r2 = Math.floor(empty/3), c2 = empty%3;
+    if (Math.abs(r1-r2) + Math.abs(c1-c2) === 1){
+      [slideTiles[i], slideTiles[empty]] = [slideTiles[empty], slideTiles[i]];
+      slideMoves++; drawSlide();
+      if (isSolved()) setTimeout(()=> alert('Solved! 🌱'), 100);
+    }
+  }
+  function isSolved(){ return slideTiles.slice(0,8).every((n,i)=>n===i+1) && slideTiles[8]===0 }
+
+  /*************************************************************************
+   * 4) Reels (YouTube) — store on device
+   *************************************************************************/
+  function extractYouTubeID(url){
+    // robust extraction for common URL formats
+    try {
+      const u = url.trim();
+      if (!u) return null;
+      // examples handled:
+      // https://youtu.be/ID
+      // https://www.youtube.com/watch?v=ID
+      // https://www.youtube.com/embed/ID
+      // plus params
+      let id = null;
+      const b = u.match(/(?:v=|\/embed\/|youtu\.be\/|\/v\/)([A-Za-z0-9_-]{6,})/);
+      if (b && b[1]) id = b[1];
+      else {
+        // fallback: last path segment
+        const parts = u.split('?')[0].split('/');
+        id = parts[parts.length-1];
+        if (!/^[A-Za-z0-9_-]{6,}$/.test(id)) id = null;
+      }
+      return id;
+    } catch(e){ return null; }
+  }
+
+  function renderReels(){
+    const list = load(LS.reels, []);
+    const grid = $('reelsGrid'); grid.innerHTML = '';
+    list.forEach((r, idx)=>{
+      const card = document.createElement('div'); card.className='reel-card';
+      const thumb = document.createElement('img'); thumb.className='reel-thumb';
+      thumb.src = `https://img.youtube.com/vi/${r.id}/hqdefault.jpg`;
+      const title = document.createElement('div'); title.style.padding='8px'; title.textContent = r.title || 'Untitled';
+      card.appendChild(thumb); card.appendChild(title);
+      card.addEventListener('click', ()=> openVideo(r.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function openVideo(id){
+    $('player').src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+    $('videoModal').style.display = 'flex';
+  }
+  $('closeVid').addEventListener('click', ()=> { $('player').src = ''; $('videoModal').style.display = 'none'; });
+
+  $('addReel').addEventListener('click', ()=>{
+    const url = $('videoUrl').value.trim(), title = $('videoTitle').value.trim();
+    const id = extractYouTubeID(url);
+    if (!id) return alert('Invalid YouTube URL');
+    const list = load(LS.reels, []);
+    list.unshift({ id, title: title || '', created: Date.now() });
+    save(LS.reels, list);
+    $('videoUrl').value = ''; $('videoTitle').value='';
+    renderReels();
+  });
+
+  $('clearReels').addEventListener('click', ()=>{ if(!confirm('Clear all saved videos?')) return; save(LS.reels, []); renderReels(); });
+
+  /*************************************************************************
+   * 5) To-Do + Calendar Notes (local only)
+   *************************************************************************/
+  function renderTodos(){
+    const list = load(LS.todos, []);
+    const ul = $('todoList'); ul.innerHTML = '';
+    list.forEach((t,i)=>{
+      const li = document.createElement('li'); li.className='todo-item';
+      li.innerHTML = `<div><strong>${escapeHtml(t.text)}</strong><div class="small">${t.date|| ''}</div></div>
+        <div>
+          <button class="btn-ghost" data-i="${i}" data-action="done">Done</button>
+        </div>`;
+      ul.appendChild(li);
+    });
+  }
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  $('addTodo').addEventListener('click', ()=>{
+    const text = $('todoText').value.trim(), date = $('todoDate').value;
+    if (!text) return alert('Enter a task');
+    const list = load(LS.todos, []);
+    list.unshift({ text, date, created: Date.now() });
+    save(LS.todos, list);
+    $('todoText').value=''; $('todoDate').value='';
+    renderTodos();
+  });
+
+  $('todoList').addEventListener('click', (e)=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    const idx = Number(btn.dataset.i); const action = btn.dataset.action;
+    if (action === 'done'){ const list = load(LS.todos, []); list.splice(idx,1); save(LS.todos, list); renderTodos(); }
+  });
+
+  $('clearTodo').addEventListener('click', ()=> {
+    const list = load(LS.todos, []);
+    if (!list.length) return alert('No tasks');
+    if (!confirm('Clear all tasks?')) return;
+    save(LS.todos, []);
+    renderTodos();
+  });
+
+  // calendar notes
+  $('saveNote').addEventListener('click', ()=>{
+    const date = $('noteDate').value;
+    if (!date) return alert('Pick a date');
+    const text = $('noteText').value.trim();
+    const notes = load(LS.notes, {});
+    if (!text) delete notes[date]; else notes[date] = text;
+    save(LS.notes, notes);
+    alert('Saved');
+  });
+
+  /*************************************************************************
+   * 6) Help (WhatsApp) — replace phone number below with your number
+   *************************************************************************/
+  const whatsappNumber = '91XXXXXXXXXX'; // <-- REPLACE with full phone number e.g. 911234567890
+  $('helpBtn').addEventListener('click', ()=> {
+    const msg = encodeURIComponent('uhm, I need...');
+    const url = `https://wa.me/${917894094184}?text=${uhm hey!I need...}`;
+    window.open(url, '_blank');
+  });
+
+  /*************************************************************************
+   * 7) Initialization
+   *************************************************************************/
+  function initAll(){
+    // games
+    initMemory();
+    renderTTT();
+    createPatternUI();
+    shuffleSlide();
+    renderReels();
+    renderTodos();
+
+    // load any saved notes into note input if today's
+    const today = new Date().toISOString().slice(0,10);
+    $('noteDate').value = today;
+    const notes = load(LS.notes, {});
+    $('noteText').value = notes[today] || '';
+
+    // If birthday arrives while page is open, notify
+    setInterval(()=> {
+      if ($('countdown').textContent && $('countdown').textContent.includes("It's Birthday")) {
+        // already handled
+      }
+    }, 2000);
+  }
+
+  initAll();
+
+  // small UX: clicking thumbnail closes modal by clicking outside
+  $('videoModal').addEventListener('click', (e)=> { if (e.target === $('videoModal')) { $('player').src=''; $('videoModal').style.display='none'; } });
+
+  </script>
+</body>
+</html>
